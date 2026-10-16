@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Mohamed Hisham – Computer Science &amp; AI Student</title>
+<meta name="description" content="Portfolio and CV of Mohamed Hisham, Computer Science and AI student at Cairo University, seeking a software or AI internship.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1020;
+    --panel: #14152a;
+    --line: #2a2c4a;
+    --text: #cdd6f8;
+    --muted: #8f98c0;
+    --cyan: #7dcfff;
+    --green: #9ece6a;
+    --purple: #bb9af7;
+    --pink: #ff7eb6;
+    --orange: #ff9e64;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--text);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(60rem 30rem at 85% -5%, rgba(187,154,247,.20), transparent 60%),
+      radial-gradient(50rem 28rem at -10% 25%, rgba(125,207,255,.14), transparent 60%),
+      radial-gradient(rgba(205,214,248,.08) 1px, transparent 1px);
+    background-size: auto, auto, 22px 22px;
+    background-attachment: fixed, fixed, scroll;
+    font: 400 1rem/1.7 var(--mono);
+  }
+  main { max-width: 58rem; margin: 0 auto; padding: 4rem 1.25rem 3rem; }
+  a { color: var(--cyan); text-underline-offset: 3px; }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
+  /* Hero */
+  .hero { min-height: 66vh; display: flex; flex-direction: column; justify-content: center; padding-bottom: 2rem; }
+  h1 { margin: 0 0 1.5rem; font: 800 clamp(1.6rem, 7.5vw, 3.6rem)/1.2 var(--mono); letter-spacing: -.02em; }
+  .type {
+    display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom;
+    width: 14ch; border-right: .12em solid var(--pink);
+    background: linear-gradient(90deg, var(--cyan), var(--purple) 60%, var(--pink));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 18px rgba(187,154,247,.35));
+    animation: typing 1.5s steps(14) .3s both, blink .9s step-end infinite;
+  }
+  @keyframes typing { from { width: 0; } to { width: 14ch; } }
+  @keyframes blink { 50% { border-right-color: transparent; } }
+  .out { margin: 0 0 .35rem; opacity: 0; animation: show .5s ease forwards; }
+  .out::before { content: "> "; color: var(--green); }
+  .out:nth-of-type(1) { animation-delay: 1.9s; }
+  .out:nth-of-type(2) { animation-delay: 2.3s; }
+  .btns { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; opacity: 0; animation: show .5s ease 2.7s forwards; }
+  @keyframes show { to { opacity: 1; } }
+  .btn {
+    display: inline-block; padding: .55rem 1.1rem; border: 1px solid var(--cyan); border-radius: 6px;
+    color: var(--cyan); text-decoration: none; font-weight: 500;
+    transition: background-color .15s, color .15s, box-shadow .15s;
+  }
+  .btn:hover { background: var(--cyan); color: var(--bg); box-shadow: 0 0 22px rgba(125,207,255,.5); }
+
+  /* Windows */
+  section { margin-top: 2.5rem; }
+  .win { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 18px 50px -24px rgba(125,207,255,.28); }
+  .bar { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; padding: .65rem 1rem; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.02); font-size: .85rem; color: var(--muted); }
+  .bar .d { width: 10px; height: 10px; border-radius: 50%; background: #f7768e; }
+  .bar .d:nth-child(2) { background: #e0af68; }
+  .bar .d:nth-child(3) { background: var(--green); margin-right: .5rem; }
+    .body { padding: 1.4rem 1.4rem 1.6rem; }
+  h2 { margin: 0 0 1rem; font: 700 1.15rem/1.3 var(--mono); }
+
+  /* About */
+  .bio { margin: 0 0 1.5rem; max-width: 40rem; font: 400 1.05rem/1.7 var(--sans); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; }
+  .stat { padding: 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  .stat strong { display: block; font: 800 1.9rem/1.1 var(--mono); color: var(--cyan); }
+  .stat:nth-child(2) strong { color: var(--purple); }
+  .stat:nth-child(3) strong { color: var(--pink); }
+  .stat span { font: 400 .9rem/1.4 var(--sans); color: var(--muted); }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  .group { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); border-top: 3px solid var(--c); }
+  .group h3 { margin: 0 0 .75rem; font: 700 .95rem/1.3 var(--mono); color: var(--c); }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chips li {
+    padding: .25rem .7rem; border-radius: 6px; font-size: .88rem; color: var(--text);
+    background: color-mix(in srgb, var(--c) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    transition: box-shadow .15s, transform .15s;
+  }
+  .chips li:hover { box-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent); transform: translateY(-2px); }
+  .g1 { --c: var(--cyan); } .g2 { --c: var(--green); } .g3 { --c: var(--purple); } .g4 { --c: var(--orange); } .g5 { --c: var(--pink); }
+
+  /* Projects */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); gap: 1rem; }
+  .card { position: relative; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 1.1rem; display: flex; flex-direction: column; transition: border-color .15s, box-shadow .15s, transform .15s; }
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: 8px 8px 0 0; background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink)); }
+  .card:hover { border-color: var(--purple); box-shadow: 0 10px 30px -12px rgba(187,154,247,.5); transform: translateY(-3px); }
+  .card h3 { margin: .25rem 0 .5rem; font: 700 1rem/1.35 var(--mono); color: var(--cyan); }
+  .card p { margin: 0 0 1rem; font: 400 .95rem/1.6 var(--sans); flex: 1; }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tags li { font-size: .78rem; padding: .1rem .55rem; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); }
+  .more { margin: 1.25rem 0 0; font: 400 .95rem/1.6 var(--sans); }
+
+  /* Education */
+  .row { margin: 0 0 1.2rem; }
+  .row:last-child { margin-bottom: 0; }
+  .row strong { color: var(--orange); font-weight: 500; display: block; }
+  .row span { font: 400 .95rem/1.6 var(--sans); }
+  .row .m { color: var(--muted); }
+  ul.list { margin: .25rem 0 0; padding-left: 1.2rem; font: 400 .95rem/1.7 var(--sans); }
+
+  footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .type { animation: none; width: auto; border-right: 0; }
+    .out, .btns { animation: none; opacity: 1; }
+    .chips li:hover, .card:hover { transform: none; }
+    html { scroll-behavior: auto; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    .win, .card, .group, .stat { border-color: #999; background: #fff; box-shadow: none; }
+    .hero { min-height: 0; }
+    .out, .btns { opacity: 1; animation: none; }
+    .type { animation: none; width: auto; border: 0; background: none; color: #000; filter: none; }
+    .stat strong, .group h3, .card h3, .row strong, a { color: #000; }
+    .chips li { background: none; border-color: #999; }
+    .btn { border-color: #000; color: #000; }
+    section { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <h1><span class="type">Mohamed Hisham</span></h1>
+    <p class="out">Computer Science &amp; AI student at Cairo University</p>
+    <p class="out">Looking for a software or AI internship</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/mohisham06">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/mohamed-hisham-bb1305391">LinkedIn</a>
+      <a class="btn" id="email-btn" href="mailto:mooodyhisham2006@gmail.com" title="Click to show and copy my email">Email</a>
+      <!-- Optional: put your PDF in the repo as cv.pdf, then uncomment:
+      <a class="btn" href="cv.pdf" download>Download CV</a> -->
+    </div>
+  </header>
+
+  <section id="about" aria-labelledby="h-about">
+    <div class="win">
+      <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span></div>
+      <div class="body">
+        <h2 id="h-about">About</h2>
+        <p class="bio">I’m a motivated Computer Science and AI student who wants to apply hands-on programming skills and analytical thinking to real-world projects, and keep growing in a dynamic tech environment. I’ve built full-stack web apps, database systems, desktop apps, and games.</p>
+        <div class="stats">
+          <div class="stat"><strong>5+</strong><span>projects built</span></div>
+          <div class="stat"><strong>2028</strong><span>expected graduation</span></div>
+          <div class="stat"><strong>CS50</strong><span>Databases with SQL, Harvard</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="h-skills">
+    <div class="win">
+      <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span></div>
+      <div class="body">
+        <h2 id="h-skills">Skills</h2>
+        <div class="skills">
+          <div class="group g1"><h3>Languages</h3><ul class="chips"><li>C++</li><li>Python</li><li>Java</li><li>SQL</li></ul></div>
+          <div class="group g2"><h3>Web</h3><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
+          <div class="group g3"><h3>Frameworks</h3><ul class="chips"><li>Django</li><li>Qt</li><li>JUCE</li></ul></div>
+          <div class="group g4"><h3>Tools</h3><ul class="chips"><li>Git</li><li>GitHub</li></ul></div>
+          <div class="group g5"><h3>Strengths</h3><ul class="chips"><li>Creative thinking</li><li>Critical thinking</li><li>Problem solving</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="h-proj">
+    <div class="win">
+      <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span></div>
+      <div class="body">
+        <h2 id="h-proj">Projects</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Library Website</h3>
+            <p>Full-stack library app with user authentication, book listings, search, and borrowing management. Responsive front end and a relational database for book and user records.</p>
+            <ul class="tags"><li>Django</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </article>
+          <article class="card">
+            <h3>Renewable Energy Management System</h3>
+            <p>Designed the ER diagram and physical model, built the full relational database (sites, power units, technicians), and wrote a GUI to manage every record.</p>
+            <ul class="tags"><li>SQL</li><li>ER modeling</li><li>GUI</li></ul>
+          </article>
+          <article class="card">
+            <h3>Personal Budget Application</h3>
+            <p>Produced the architecture plus sequence, class, and state diagrams, then implemented the app with the MVC pattern and a desktop interface.</p>
+            <ul class="tags"><li>Java</li><li>Swing</li><li>MVC</li><li>UML</li></ul>
+          </article>
+          <article class="card">
+            <h3>Simple Audio Player</h3>
+            <p>Desktop audio player with a graphical interface.</p>
+            <ul class="tags"><li>C++</li><li>JUCE</li></ul>
+          </article>
+          <article class="card">
+            <h3>XO (Tic-Tac-Toe)</h3>
+            <p>Terminal game with two-player logic, win detection, and board rendering in the console.</p>
+            <ul class="tags"><li>C++</li><li>Terminal</li></ul>
+          </article>
+        </div>
+        <p class="more">More on <a href="https://github.com/mohisham06">github.com/mohisham06</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="h-edu">
+    <div class="win">
+      <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span></div>
+      <div class="body">
+        <h2 id="h-edu">Education</h2>
+        <div class="row">
+          <strong>B.Sc. Computer Science &amp; Artificial Intelligence</strong>
+          <span>Faculty of Computers and Artificial Intelligence, Cairo University</span><br>
+          <span class="m">Currently enrolled · Expected graduation 2028</span>
+        </div>
+        <div class="row">
+          <strong>University courses</strong>
+          <ul class="list">
+            <li>Structured Programming</li>
+            <li>Object-Oriented Programming</li>
+            <li>Data Structures</li>
+            <li>Introduction to Software Engineering</li>
+            <li>Introduction to Database Systems</li>
+          </ul>
+        </div>
+        <div class="row">
+          <strong>Certification</strong>
+          <span>CS50’s Introduction to Databases with SQL, Harvard University (via edX)</span>
+        </div>
+        <div class="row">
+          <strong>Languages</strong>
+          <span>Arabic (native) · English (professional working proficiency)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="mailto:mooodyhisham2006@gmail.com">mooodyhisham2006@gmail.com</a> &nbsp;·&nbsp; last updated October 2026
+  </footer>
+
+</main>
+<script>
+  (function () {
+    var btn = document.getElementById("email-btn");
+    if (!btn) return;
+    var addr = "mooodyhisham2006@gmail.com";
+    btn.setAttribute("aria-live", "polite");
+    btn.addEventListener("click", function (e) {
+      if (btn.dataset.shown) return;            // second click opens your mail app
+      e.preventDefault();
+      btn.dataset.shown = "1";
+      btn.textContent = addr;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).then(function () {
+          btn.textContent = addr + " (copied)";
+        }, function () {});
+      }
+    });
+  })();
+</script>
+</body>
+</html>
